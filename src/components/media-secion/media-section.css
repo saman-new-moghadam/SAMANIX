@@ -1,0 +1,18 @@
+.swiper-container::-webkit-scrollbar {
+  display: none;
+}
+
+.swiper-container {
+  position: relative;
+  transition: all 0.1s ease-in-out;
+}
+
+.swiper-container.is-fading::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(to left, white, transparent);
+}

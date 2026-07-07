@@ -1,0 +1,7 @@
+
+
+.all-trending-component {
+  background-image: url("/trending-background.svg");
+  background-repeat: no-repeat;
+  background-position: bottom;
+}
