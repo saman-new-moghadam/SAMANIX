@@ -1,5 +1,4 @@
 import HomeCover from "@/components/in-pages/homeCover/HomeCover";
-import Navbar from "@/components/navbar/navbar";
 import HomeSearch from "@/components/in-pages/searchInput/homeSearch";
 import TrendingComponent from "@/components/in-pages/trending/trendingComponent";
 import TrendingSkeleton from "@/components/media-secion/TrendingSkeleton";
@@ -8,22 +7,22 @@ import PopularComponent from "@/components/in-pages/popular/popular";
 import LazySection from "@/components/lazySection/lazySection";
 import TopRated from "@/components/in-pages/topRated/topRated";
 import LeaderBoard from "@/components/in-pages/leaderboard/leaderboard";
-import Footer from "@/components/footer/footer";
+import LatestTrailer from "@/components/in-pages/latest-trailer/LatestTrailer";
+import { LatestContextProvider } from "@/context/latestTrailerContext";
 
 export default function Home() {
   return (
     <div>
       <div className="home-container">
-        <Navbar />
+        
         <HomeSearch />
         <HomeCover />
         <Suspense fallback={<TrendingSkeleton />}>
           <TrendingComponent />
         </Suspense>
-        <div
-          style={{ backgroundColor: "var(--vibrantDarkBlue)" }}
-          className="h-[300px] mt-3 "
-        ></div>
+        <LatestContextProvider>
+          <LatestTrailer />
+        </LatestContextProvider>
 
         <LazySection>
           <PopularComponent />
@@ -34,8 +33,6 @@ export default function Home() {
         </LazySection>
 
         <LeaderBoard />
-        <Footer />
-        
       </div>
     </div>
   );

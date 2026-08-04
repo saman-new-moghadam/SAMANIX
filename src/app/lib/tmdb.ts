@@ -4,7 +4,7 @@ const API_KEY = process.env.NEXT_PUBLIC_API_KEY;
 export async function tmdbFetch<T>(
   endpoint: string,
   params?: Record<string, string>,
-): Promise<T | null>{
+): Promise<T | null> {
   const url = new URL(`${BASE_URL}${endpoint}`);
   url.searchParams.set("api_key", API_KEY!);
 
@@ -14,15 +14,16 @@ export async function tmdbFetch<T>(
 
   try {
     const res = await fetch(url.toString(), {
-      cache: "no-store"
+      cache: "no-store",
     });
     if (!res.ok) {
-      throw new Error("Failed to fetch TMDB");
+      return null;
     }
     return res.json();
   } catch {
-    return null; 
+    return null;
   }
-
-  
 }
+
+
+

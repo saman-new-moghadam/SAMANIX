@@ -1,0 +1,11 @@
+.user-score-svg {
+  transition: transform 0.15s ease-in-out;
+}
+
+.user-score:hover .user-score-svg {
+  transform: scale(1.05);
+}
+
+.user-score {
+  cursor: pointer;
+}

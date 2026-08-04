@@ -1,0 +1,13 @@
+.award-banner-container {
+  background-image:
+    url("/movie-detail/banner-stars.svg"),
+    linear-gradient(to right, #09283a, #065571);
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+
+@media (max-width : 355px) {
+  .award-banner-real-container {
+    display: none !important;
+  }
+}

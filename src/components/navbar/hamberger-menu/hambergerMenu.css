@@ -1,0 +1,16 @@
+
+
+.navbar-mobile-res-links-container {
+    padding: 8px;
+}
+
+.navbar-mobile-res-links-container li{
+    padding: 10px; 
+    font-size: 19px;
+    cursor: pointer;
+}
+
+
+.navbar-mobile-res-links-container li:hover {
+    scale: 1.1;
+}

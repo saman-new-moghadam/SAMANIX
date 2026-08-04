@@ -1,0 +1,16 @@
+.movie-detail-image {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.movie-detail-image-container {
+  transition: all 0.2s ease-in-out;
+}
+
+.movie-detail-image-container:hover .movie-detail-image {
+  filter: brightness(0.3) blur(10);
+}
+
+.movie-detail-image-container:hover .expand-in-movie-detail {
+  visibility: visible;
+}

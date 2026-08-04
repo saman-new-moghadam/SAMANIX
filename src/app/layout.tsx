@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import Navbar from "@/components/navbar/navbar";
+import Footer from "@/components/footer/footer";
+import { ClerkProvider } from "@clerk/nextjs";
+import FavoriteProvider from "@/context/FavoriteProvide";
 
 export const metadata: Metadata = {
   title: "SAMANIX",
@@ -13,7 +17,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`h-full antialiased`}>
-      <body className="">{children}</body>
+      <body className="">
+        <ClerkProvider>
+          <FavoriteProvider>
+            <Navbar />
+            {children}
+            <Footer />
+          </FavoriteProvider>
+        </ClerkProvider>
+      </body>
     </html>
   );
 }

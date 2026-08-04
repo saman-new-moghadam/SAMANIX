@@ -7,15 +7,17 @@ const PopularComponent = async () => {
   if (data === null) {
     return (
       <div className="flex flex-col justify-center items-center h-35 bg-red-400 text-white text-xl font-bold">
-        turn on Your VPN.
-        <RefreshButton />
+          turn on Your VPN.
+          <RefreshButton />
       </div>
     );
   }
 
   return (
     <div className="mt-3">
-      <MediaSectionComponent title="Popular" data={data.results} />
+      <div className="container-custom">
+        <MediaSectionComponent title="Popular" data={data.results} />
+      </div>
     </div>
   );
 };

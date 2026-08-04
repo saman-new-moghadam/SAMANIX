@@ -1,0 +1,37 @@
+.trailer-carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.trailer-image-container {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.trailer-card-image {
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  transition: all 0.1s ease-in-out;
+}
+.trailer-image-container:hover .trailer-card-image{
+  transform: scale(1.1);
+  filter: brightness(0.4);
+}
+
+.trailer-play-icon {
+  transition: all 0.2s ease-in-out;
+}
+
+
+.trailer-image-container:hover .trailer-play-icon {
+  scale: 1.4;
+}
+
+
+
+@media (max-width : 895px) {
+  .trailer-card {
+  scroll-snap-align: start;    
+}
+
+}

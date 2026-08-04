@@ -1,8 +1,9 @@
+
 export type Movie = {
   adult: boolean;
   backdrop_path: string;
   id: number;
-  media_type: string;
+  media_type: "movie" | "tv" ;
   original_language: string;
   original_title: string;
   overview: string;
@@ -14,5 +15,63 @@ export type Movie = {
   video: boolean;
   vote_average: number;
   vote_count: number;
-  name: string; 
+  name: string;
+  genres: { id: number; name: string }[];
+  runtime: number;
+  tagline: string;
+  first_air_date: string;
+  status: string;
+  budget?: number;
+  revenue?: number;
+  homepage: string;
 };
+
+export interface Credits {
+  id: number;
+  cast: CastMember[];
+  crew: CrewMember[];
+}
+
+export interface CastMember {
+  id: number;
+  name: string;
+  character: string;
+  profile_path: string | null;
+  known_for_department: string;
+  order: number;
+}
+
+export interface CrewMember {
+  id: number;
+  name: string;
+  job: string;
+  department: string;
+  profile_path: string | null;
+}
+
+export interface Review {
+  author: string;
+  author_details: {
+    username: string;
+    rating: number;
+    avatar_path: string;
+  };
+  content: string;
+  created_at: string;
+  updated_at: string;
+  url: string;
+}
+
+
+export type Person = {
+  adult: boolean;
+  gender: number;
+  id : number;
+  known_for: [];
+  known_for_department : "Costume & Make-Up";
+  media_type : "person";
+  name : string ;
+  original_name: string;
+  popularity : 0.0357;
+  profile_path: null;
+} 

@@ -17,7 +17,9 @@ const TrendingComponent = async () => {
 
   return (
     <div className="all-trending-component mt-4">
-      <MediaSectionComponent title="Trending" data={data.results} />
+      <div className="container-custom">
+        <MediaSectionComponent title="Trending" data={data.results} />
+      </div>
     </div>
   );
 };

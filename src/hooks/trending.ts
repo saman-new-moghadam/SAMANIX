@@ -1,10 +1,12 @@
 "use client";
+
 import { useRef, useState } from "react";
 
 type TrendingItem = {
   id: number;
   title?: string;
   name?: string;
+  media_type: "movie" | "tv" | "person";
 };
 
 export function useTrending() {

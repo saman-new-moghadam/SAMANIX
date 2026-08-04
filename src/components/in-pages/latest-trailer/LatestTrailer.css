@@ -1,0 +1,42 @@
+.latest-trailer-container {
+    position: relative;
+    overflow: hidden;
+}
+
+
+.latest-trailer-bg {
+    position: absolute;
+    inset: 0;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    animation: fadeIn 0.4s ease-in-out;
+}
+
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+}
+
+
+.latest-trailer-content-container {
+    position: relative;
+    z-index: 2;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0.8;
+    }
+
+    to {
+        opacity: 1;
+    }
+    
+}

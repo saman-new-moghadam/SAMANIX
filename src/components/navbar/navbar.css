@@ -1,6 +1,6 @@
 .navbar {
   background-color: rgb(3, 37, 65);
-  padding: 20px 150px;
+  padding: 20px 0;
   color: white;
 }
 
@@ -39,3 +39,18 @@
 .nav-item-bar p:hover {
   background-color: rgb(211, 208, 208);
 }
+
+
+
+@media (max-width : 895px) {
+  .hamberger-menu {
+    display: block;
+  }
+
+  .nav-item-container {
+    display: none;
+  }
+
+  
+}
+
