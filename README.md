@@ -49,6 +49,6 @@ Open:
 http://localhost:3000
 
 ## Demo
-Coming soon...
+https://samanix.vercel.app/
 
 ## Future Improvements * Cloud-based favorites * Advanced filtering * Better recommendations * More user features ## Repository GitHub: https://github.com/saman-new-moghadam/SAMANIX.git ## License This project is created for educational and portfolio purposes.
