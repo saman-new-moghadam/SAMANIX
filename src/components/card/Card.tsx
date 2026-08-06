@@ -28,14 +28,10 @@ const Card = ({
   media_type: "movie" | "tv" | "person";
 }) => {
   const menuRef = useRef<HTMLDivElement>(null);
-  const myLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
-      console.log(event.target);
-
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        console.log("outside");
         setOpenCardId(null);
       }
     }
@@ -51,7 +47,6 @@ const Card = ({
     <div className="shrink-0 select-none snap-center  relative">
       <Link
         prefetch={false}
-        ref={myLink}
         href={`${media_type}/${id}`}
         onClick={(e) => {
           if (wasDragging) {

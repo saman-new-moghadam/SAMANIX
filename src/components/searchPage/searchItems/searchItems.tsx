@@ -39,7 +39,7 @@ const SearchItems = ({
               .length || 0
           }
         />
-        <SearchItem
+        {/* <SearchItem
           handleFilter={() => {
             filterBy("person");
             setActive("person");
@@ -50,7 +50,7 @@ const SearchItems = ({
             searchResult?.results.filter((item) => item.media_type === "person")
               .length || 0
           }
-        />
+        /> */}  
       </div>
     </div>
   );

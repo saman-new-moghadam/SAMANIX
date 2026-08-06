@@ -37,9 +37,17 @@ export const useFavorites = () => {
       Object.keys(favorites).map(async (key) => {
         const [media_type, movie_id] = key.split("-") as [mediaType, string];
 
-        const data = await getMovieDetail(String(movie_id), media_type);
+        const response = await fetch(
+          `/api/tmdb/favorite/${media_type}/${movie_id}`,
+        );
+
+        if (!response.ok) {
+          return;
+        }
+
+        const data = await response.json();
         if (data?.movie) {
-          return {...data.movie, media_type: media_type};
+          return { ...data.movie, media_type: media_type };
         }
       }),
     );

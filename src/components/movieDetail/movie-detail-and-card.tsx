@@ -59,7 +59,7 @@ const MovieDetailAndCard = ({ movie, media_type, id }: { movie: Movie,  media_ty
                 <Emoji />
                 <WhatIsYourVibe />
               </div>
-              <MovieItems />
+              <MovieItems id={id} media_type={media_type} />
 
               <div className="movie-detail-and-overview mt-8">
                 <h1 className="text-xl italic font-medium text-gray-400">

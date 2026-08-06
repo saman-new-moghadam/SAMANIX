@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SAMANIX 🎬 SAMANIX is a modern movie and TV show discovery platform built with Next.js and TMDB API. This project allows users to explore movies and TV shows, search for content, view detailed information, watch trailers, manage favorites, and enjoy a responsive experience across different devices. This project was created as a Portfolio Project to demonstrate modern Next.js development, TypeScript, API integration, and clean frontend architecture. ## Features * Browse trending movies and TV shows * Search movies, TV shows, and people * View movie details * View TV show details * Watch trailers * View cast information * Read reviews * Add and remove favorites using LocalStorage * Responsive design * Loading states * Error handling * Custom Not Found page * Authentication UI with Clerk ## Tech Stack * Next.js 16.2.9 * React * TypeScript 5 * Tailwind CSS 4 * TMDB API * Clerk Authentication * LocalStorage ## Architecture * Next.js App Router * Server Components * Client Components * Route Handlers * Custom React Hooks * Context API * TypeScript for type safety * Environment variables for API keys TMDB API requests are handled through server-side routes to keep API keys secure. ## Pages Home:
+/
+Movie:
+/movie/[id]
+/movie/[id]/reviews
+TV:
+/tv/[id]
+/tv/[id]/reviews
+Favorites:
+/favorites
+Search:
+/search/movie?q=query
+Authentication:
+/sign-in
+/sign-up
+## TMDB API Integration Used APIs: * Trending movies and shows * Popular movies * Top rated movies * Movie details * TV details * Search * Videos and trailers * Credits * Reviews Main endpoints:
+/trending/all/week
+/trending/all/day
 
-## Getting Started
+/movie/popular
+/movie/top_rated
+/movie/{id}
 
-First, run the development server:
+/tv/{id}
 
-```bash
+/search/multi
+
+/movie/{id}/videos
+/tv/{id}/videos
+
+/movie/{id}/credits
+/tv/{id}/credits
+
+/movie/{id}/reviews
+/tv/{id}/reviews
+## Screenshots ![Screenshot 1](https://cdn.phototourl.com/free/2026-08-06-7264e55a-a459-48b0-8718-890e6d78b1fa.png) ![Screenshot 2](https://cdn.phototourl.com/free/2026-08-06-4a4bd6cd-73b1-4440-bbf5-de32b92af9bd.png) ![Screenshot 3](https://cdn.phototourl.com/free/2026-08-06-7439b357-8493-4cc0-915b-f368b2f818c6.png) ![Screenshot 4](https://cdn.phototourl.com/free/2026-08-06-547b5e33-b7f5-4158-b1b6-f082fca261d9.png) ## Installation Clone the repository:
+git clone https://github.com/saman-new-moghadam/SAMANIX.git
+Install dependencies:
+npm install
+Create a .env.local file:
+TMDB_API_KEY=your_tmdb_api_key
+
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+
+CLERK_SECRET_KEY=your_clerk_secret_key
+Run the project:
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Open:
+http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Demo
+Coming soon...
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Future Improvements * Cloud-based favorites * Advanced filtering * Better recommendations * More user features ## Repository GitHub: https://github.com/saman-new-moghadam/SAMANIX.git ## License This project is created for educational and portfolio purposes.

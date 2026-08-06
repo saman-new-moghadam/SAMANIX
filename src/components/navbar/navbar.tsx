@@ -43,7 +43,7 @@ const Navbar = () => {
               </div>
             </div>
 
-            <div className="nav-item-container">
+            {/* <div className="nav-item-container">
               <span className="nav-item-title">Tv Shows</span>
               <div className="nav-item-bar">
                 <p>Popular</p>
@@ -51,37 +51,31 @@ const Navbar = () => {
                 <p>On Tv</p>
                 <p>Top Rated</p>
               </div>
-            </div>
+            </div> */}
 
-            <div className="nav-item-container">
+            {/* <div className="nav-item-container">
               <span className="nav-item-title">People</span>
               <div className="nav-item-bar">
                 <p>Popular</p>
               </div>
-            </div>
+            </div> */}
 
-            <div className="nav-item-container">
-              <span className="nav-item-title">Awards</span>
-              <div className="nav-item-bar">
-                <p>Popular</p>
-                <p>Upcoming</p>
+            
+            <Link href={"/favorites"}>
+              <div className="nav-item-container">
+                <span className="nav-item-title">Favorites</span>
               </div>
-            </div>
-            <div className="nav-item-container">
-              <span className="nav-item-title">More</span>
-              <div className="nav-item-bar">
-                <p>Popular</p>
-                <p>Now Playing</p>
-                <p>Upcoming</p>
-                <p>Top Rated</p>
-              </div>
-            </div>
+            </Link>
           </div>
 
           <div className="flex gap-5 nav-item-container align-middle ml-auto">
             {!user ? (
               <>
-                <Link prefetch={false} className="nav-item-title" href={"/sign-in"}>
+                <Link
+                  prefetch={false}
+                  className="nav-item-title"
+                  href={"/sign-in"}
+                >
                   <span>Login</span>
                 </Link>
                 <span className="nav-item-title">Join TMDB</span>

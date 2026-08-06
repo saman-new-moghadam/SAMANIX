@@ -9,8 +9,7 @@ export type TrendingAPI = {
 export async function getTrendMovies() {
   try {
     return await tmdbFetch<TrendingAPI>("/trending/all/week");
-  } catch (error) {
-    console.log("error: ", error);
+  } catch  {
     return null;
   }
 }
@@ -22,11 +21,6 @@ export async function getPopularMovie() {
 export async function getTopRatedMovie() {
   return await tmdbFetch<TrendingAPI>("/movie/top_rated?language=en-US&page=1");
 }
-
-
-
-
-
 
 
 

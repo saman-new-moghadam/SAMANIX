@@ -5,6 +5,11 @@ import { Movie } from "@/types/types";
 
 import { notFound } from "next/navigation";
 
+
+export const metadata = {
+  title: "Search Movies",
+};
+
 const SearchPage = async ({
   params,
   searchParams,
@@ -29,6 +34,9 @@ const SearchPage = async ({
     query: q,
   });
 
+  if (!searchResult) {
+    return notFound(); 
+  } 
 
   return <SearchPageContainer searchResult={searchResult} media_type={media_type} />
   

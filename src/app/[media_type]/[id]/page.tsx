@@ -3,7 +3,6 @@ import "./movie_detail.css";
 
 import MovieDetailAndCard from "@/components/movieDetail/movie-detail-and-card";
 
-
 import { notFound } from "next/navigation";
 import SimilarShows from "@/components/movieDetail/similarShows";
 import LinksAndFacts from "@/components/movieDetail/linksAndFacts/linksAndFacts";
@@ -12,29 +11,25 @@ import SocialMovieDetail from "@/components/movieDetail/social/social";
 import { getMovieDetail } from "@/app/services/movie";
 import SecondNavbar from "@/components/movieDetail/secondNavbar/secondNavbar";
 import { Metadata } from "next";
-
+import TrailerComponent from "@/components/trailer/movieTrailer";
 
 type Props = {
   params: Promise<{ id: string; media_type: "movie" | "tv" | "person" }>;
 };
 
-
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const {media_type, id} = await params; 
+  const { media_type, id } = await params;
   const data = await getMovieDetail(id, media_type);
   if (!data) {
+    return {
+      title: "Movie Detail",
+    };
+  }
+
   return {
-    title: "Movie Detail",
+    title: data?.movie.name ?? data?.movie.title,
   };
 }
-
-  return {
-    title: data?.movie.name ?? data?.movie.title
-  }
-  
-}
-
 
 const MoveDetail = async ({
   params,
@@ -43,15 +38,13 @@ const MoveDetail = async ({
 }) => {
   const { id, media_type } = await params;
 
-  const data = await getMovieDetail(id, media_type); 
-  
+  const data = await getMovieDetail(id, media_type);
 
+  if (!data) return notFound();
 
-  if (!data) return notFound(); 
-
-   return(
+  return (
     <>
-      <SecondNavbar />  
+      <SecondNavbar />
 
       <MovieDetailAndCard id={id} media_type={media_type} movie={data.movie} />
       <div>
@@ -59,12 +52,19 @@ const MoveDetail = async ({
           <div className="col-span-13 md:mr-6">
             <AwardBanner />
             <CastMovieDetail credits={data.credits} />
-            {data.reviews?.results.length ? <SocialMovieDetail mediaType={media_type} id={id} reviews={data.reviews}  /> : null}
+            {data.reviews?.results.length ? (
+              <SocialMovieDetail
+                mediaType={media_type}
+                id={id}
+                reviews={data.reviews}
+              />
+            ) : null}
+            <TrailerComponent media_type={media_type} id={data.movie.id} />
           </div>
           <div className="col-span-4 ml-3  ">
             <SimilarShows />
             <LinksAndFacts
-              social={data.social} 
+              social={data.social}
               keywords={data.keywords}
               status={data.movie.status}
               orginalLanguage={data.movie.original_language}

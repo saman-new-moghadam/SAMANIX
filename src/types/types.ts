@@ -3,7 +3,7 @@ export type Movie = {
   adult: boolean;
   backdrop_path: string;
   id: number;
-  media_type: "movie" | "tv" ;
+  media_type: "movie" | "tv"  ;
   original_language: string;
   original_title: string;
   overview: string;
@@ -66,12 +66,25 @@ export interface Review {
 export type Person = {
   adult: boolean;
   gender: number;
-  id : number;
-  known_for: [];
-  known_for_department : "Costume & Make-Up";
-  media_type : "person";
-  name : string ;
+  id: number;
+  known_for: Movie[];
+  known_for_department: string;
+  media_type: "person";
+  name: string;
   original_name: string;
-  popularity : 0.0357;
-  profile_path: null;
-} 
+  popularity: number;
+  profile_path: string | null;
+};
+
+export interface Video {
+  id: string;
+  key: string;
+  name: string;
+  site: string;
+  type: string;
+}
+
+export interface VideosResponse {
+  id: number;
+  results: Video[];
+}

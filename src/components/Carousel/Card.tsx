@@ -14,6 +14,7 @@ const Card = ({
   index: number
 }) => {
   const context = useContext(LatestContext);
+  
   return (
     <div
 

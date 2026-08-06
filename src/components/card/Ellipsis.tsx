@@ -35,12 +35,9 @@ const Ellipses = ({
   }, [FavoriteContext.favorites, id, media_type]);
 
   const handleFavorite = () => {
-    console.log("favoriteOrNot: ", favoriteOrNot);
     if (favoriteOrNot) {
-      console.log("When Removoed");
       favorite.removeFavorite(String(id), media_type);
     } else {
-      console.log("When add");
       favorite.addFavorite(String(id), media_type);
     }
   };
