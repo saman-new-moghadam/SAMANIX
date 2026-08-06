@@ -4,10 +4,13 @@ import { Menu } from "lucide-react";
 import { useState } from "react";
 import { X } from "lucide-react";
 
-import "@/components/navbar/hamberger-menu/hambergerMenu.css"; 
+import "@/components/navbar/hamberger-menu/hambergerMenu.css";
 
+import { UserButton, useUser } from "@clerk/nextjs";
+import Link from "next/link";
 
 const HambergerMenu = () => {
+  const { user } = useUser();
   const [isOpen, setOpen] = useState(false);
   return (
     <div className="hamberger-menu hidden">
@@ -30,13 +33,26 @@ const HambergerMenu = () => {
       >
         <X className="" onClick={() => setOpen(false)} size={28} />
         <ul className="text-right navbar-mobile-res-links-container">
-          <li>Movies </li>
-          <li>Tv Shows</li>
-          <li>People </li>
-          <li>Awards</li>
-          <li>Login</li>
-          <li>More</li>
-          <li>Join SAMANIX</li>
+          <li>Movies</li>
+          <Link href={'/favorites'}>
+            <li>Favorites</li>
+          </Link>
+
+          {!user ? (
+            <>
+              <Link
+                prefetch={false}
+                className="nav-item-title"
+                href={"/sign-in"}
+              >
+                <li>Login</li>
+              </Link>
+            </>
+          ) : (
+            <li className="nav-item-title h-0">
+              <UserButton />
+            </li>
+          )}
         </ul>
       </div>
     </div>
