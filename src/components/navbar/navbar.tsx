@@ -34,7 +34,7 @@ const Navbar = () => {
             </Link>
 
             <div className="nav-item-container">
-              <span className="nav-item-title">Movies</span>
+              <Link href={"/"} className="nav-item-title">Movies</Link>
               <div className="nav-item-bar">
                 <p>Popular</p>
                 <p>Now Playing</p>
@@ -86,9 +86,9 @@ const Navbar = () => {
               </span>
             )}
 
-            <span>
+            <Link href={'/'}>
               <Search />
-            </span>
+            </Link>
           </div>
 
           <HambergerMenu />

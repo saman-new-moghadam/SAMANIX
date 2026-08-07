@@ -2,6 +2,7 @@ import { getMovieDetail } from "@/app/services/movie";
 import BlackTmdbButton from "@/components/blackTmdbButton/blackTmdbButton";
 import SecondNavbar from "@/components/movieDetail/secondNavbar/secondNavbar";
 import CommentMovieDetail from "@/components/movieDetail/social/comment";
+import { auth } from "@clerk/nextjs/server";
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -41,9 +42,9 @@ const ReviewsPage = async ({
   }
 
   if (!data?.movie) return notFound();
+  const {userId} = await auth();
   return (
-    <div>
-      <SecondNavbar />
+    <div className="mt-10">
 
       <div className="h-[117px] bg-gray-700 flex items-center text-white ">
         <div className="container-custom-pages flex items-center gap-6 p-3">
@@ -74,7 +75,7 @@ const ReviewsPage = async ({
         <div className="grid grid-cols-1 md:grid-cols-12">
           <div className="col-span-2 ">
             <div className="mt-8 flex justify-center">
-              <BlackTmdbButton title={"Write Review"} />
+              {!userId && <Link href={'/sign-in'}><BlackTmdbButton title={"Write Review"} /> </Link>}
             </div>
           </div>
           <div className="col-span-10 flex flex-col gap-4 mt-8 p-2">

@@ -61,7 +61,7 @@ const MoveDetail = async ({
             ) : null}
             <TrailerComponent media_type={media_type} id={data.movie.id} />
           </div>
-          <div className="col-span-4 ml-3  ">
+          <div className="col-span-4 ml-3">
             <SimilarShows />
             <LinksAndFacts
               social={data.social}

@@ -65,7 +65,7 @@ const MovieDetailAndCard = ({ movie, media_type, id }: { movie: Movie,  media_ty
                 <h1 className="text-xl italic font-medium text-gray-400">
                   {movie.tagline}
                 </h1>
-                <h2 className="text-xl font-bold mt-3">Overview</h2>
+                <h2 id="movie-detail-overview" className="text-xl font-bold mt-3">Overview</h2>
                 <p className="text-sm leading-relaxed mt-1">{movie.overview}</p>
                 <DirectorAndAuthor mediaType={media_type} id={id} />
               </div>

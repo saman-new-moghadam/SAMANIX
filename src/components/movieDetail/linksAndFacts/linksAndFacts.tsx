@@ -1,9 +1,8 @@
 import BlackTmdbButton from "@/components/blackTmdbButton/blackTmdbButton";
+import { auth } from "@clerk/nextjs/server";
 import { Keyboard, Info, Link as LinkIcon } from "lucide-react";
 import Link from "next/link";
 import { FaInstagram, FaFacebookF, FaTwitter } from "react-icons/fa6";
-
-
 
 const LinksAndFacts = async ({
   status,
@@ -31,7 +30,7 @@ const LinksAndFacts = async ({
   keywords: {
     keywords?: { id: number; name: string }[];
     results?: { id: number; name: string }[];
-  } | null ;
+  } | null;
 }) => {
   const keywordList =
     mediaType === "movie" ? keywords?.keywords : keywords?.results;
@@ -59,9 +58,11 @@ const LinksAndFacts = async ({
     }
   }
 
+  const { userId } = await auth();
+
   return (
-    <div>
-      <div className="flex mt-6 gap-4 items-center">
+    <div className="links-movie-detail">
+      <div id="links-movie-detail" className="flex mt-6 gap-4 items-center">
         <div className="flex gap-3 border-r border-r-gray-500 pr-2 *:cursor-pointer ">
           <Link href={facebook || ""}>
             <FaFacebookF className="bg-black text-white w-6 h-6 rounded-full" />
@@ -133,17 +134,23 @@ const LinksAndFacts = async ({
       </div>
 
       <div className="mt-8 flex flex-col gap-6 ">
-        <BlackTmdbButton title={"Login To Edit"} />
+        {!userId && (
+          <Link href={"/sign-in"}>
+            <BlackTmdbButton title={"Login To Edit"} />
+          </Link>
+        )}
         <p className="hover:opacity-50 flex gap-2 text-sm items-center cursor-pointer opacity-70">
           <Keyboard size={16} />
           <span className="underline underline-offset-2">
             Keyboard Shortcuts
           </span>
         </p>
-        <p className="flex gap-2 text-sm items-center ">
-          <Info size={16} />
-          <span>Login to report an issue</span>
-        </p>
+        {!userId && (
+          <p className="flex gap-2 text-sm items-center ">
+            <Info size={16} />
+            <span>Login to report an issue</span>
+          </p>
+        )}
       </div>
     </div>
   );

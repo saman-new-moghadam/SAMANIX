@@ -17,7 +17,7 @@ const PopularComponent = async () => {
   return (
     <div className="mt-3">
       <div className="container-custom">
-        <MediaSectionComponent title="Popular" data={data.results} />
+        <MediaSectionComponent needButton={false} title="Popular" data={data.results} />
       </div>
     </div>
   );

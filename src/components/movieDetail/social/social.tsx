@@ -3,7 +3,7 @@ import CommentMovieDetail from "./comment";
 import Link from "next/link";
 
 const SocialMovieDetail = async({ reviews, id, mediaType }: {reviews: {results: Review[]} | null, id: string, mediaType: "movie" | "tv" | "person"} ) => {
-    return ( <div className="mt-7">
+    return ( <div id="social-movie-detail" className="mt-7">
         <h1 className="text-2xl font-bold">Social</h1>
 
         <div className="border border-gray-300 p-1 rounded-xl mt-5">

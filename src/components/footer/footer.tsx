@@ -25,7 +25,7 @@ const Footer = () => {
         </div>
 
         {/* Links */}
-        <div className="grid flex-1 grid-cols-2 gap-8 sm:grid-cols-2 md:grid-cols-4">
+        <div className="grid text-center md:text-left flex-1 grid-cols-2 gap-8 sm:grid-cols-2 md:grid-cols-4">
           <div>
             <h3 className="mb-3 text-lg font-bold">THE BASICS</h3>
             <ul className="space-y-1 text-sm">

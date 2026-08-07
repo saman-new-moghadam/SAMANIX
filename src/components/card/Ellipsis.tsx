@@ -70,12 +70,13 @@ const Ellipses = ({
           }}
           className={`
             card-options-items
-            w-[126px] h-[166px] bg-white absolute 
+            w-[126px]  bg-white absolute 
             z-40 top-10 -right-6 
             rounded-md p-1 
-             `}
+            `}
+            // h-[166px]
         >
-          <div
+          {/* <div
             className="
           flex text-[13px] font-bold  items-center gap-1
           p-2 my-1 border-b border-gray-300 
@@ -87,7 +88,7 @@ const Ellipses = ({
           >
             <ListPlus size={17} />
             <span className="">Add to List</span>
-          </div>
+          </div> */}
 
           <div
             onClick={handleFavorite}
@@ -108,7 +109,7 @@ const Ellipses = ({
             <span className="">Favorite</span>
           </div>
 
-          <div
+          {/* <div
             className="
               flex text-[13px] font-bold  items-center gap-1
               p-2 my-1 border-b border-gray-300 
@@ -120,9 +121,9 @@ const Ellipses = ({
           >
             <Bookmark size={17} />
             <span className="">Watchlist</span>
-          </div>
+          </div> */}
 
-          <div
+          {/* <div
             className="
               flex text-[13px] font-bold  items-center gap-1
               p-2 my-1 border-b border-gray-300 
@@ -134,7 +135,7 @@ const Ellipses = ({
           >
             <Star size={17} />
             <span className="">Your rating</span>
-          </div>
+          </div> */}
         </div>
       )}
       {/* end of Options */}

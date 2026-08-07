@@ -9,10 +9,10 @@ const SecondNavbar = () => {
         overflow-x-auto whitespace-nowrap
       "
     >
-      <span>Overview</span>
-      <span>Media</span>
-      <span>Fandom</span>
-      <span>Share</span>
+      <a href="#movie-detail-overview">Overview</a>
+      <a href="#movie-trailer">Media</a>
+      <a href="#social-movie-detail">Fandom</a>
+      <a href="#links-movie-detail">Share</a>
     </div>
   );
 };

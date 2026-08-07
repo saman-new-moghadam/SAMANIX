@@ -7,9 +7,9 @@ const TopRated = async () => {
     return null;
   }
   return (
-    <div className="mt-7 ">
+    <div className="mt-7">
       <div className="container-custom">
-        <MediaSectionComponent title="Top Rated" data={data.results || []} />
+        <MediaSectionComponent needButton={false} title="Top Rated" data={data.results || []} />
       </div>
     </div>
   );
