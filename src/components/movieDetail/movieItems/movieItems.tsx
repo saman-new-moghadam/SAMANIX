@@ -15,7 +15,6 @@ const MovieItems = ({
   return (
     <div className="mt-5 flex items-center gap-5 justify-center md:justify-start">
       <Item Icon={Heart} id={id} media_type={media_type} />
-      <Item Icon={Bookmark} id={id} media_type={media_type} />
 
       <div className="flex gap-2 ml-3 cursor-pointer p-1  hover:text-gray-400  transition-all duration-100 ease-in-out">
         <Play className="translate-y-1" size={17} fill="currentColor" />
